@@ -1,4 +1,4 @@
-﻿
+
 @{
     ViewBag.Title = "GioHang";
 }
@@ -15,65 +15,74 @@
 <section class="shoping-cart spad">
     <div class="container">
         <div class="col-lg-12">
-            <div class="shoping__cart__table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th class="shoping__product">Sản Phẩm</th>
-                            <th>Giá Tiền</th>
-                            <th>Số Lượng</th>
-                            <th>Tổng Tiền</th>
-                            <th>Chức Năng</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
+            @if (Model == null || Model.Count == 0)
+            {
+                <div class="text-center py-5" style="background: #f8f9fa; border-radius: 10px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <h3 class="mb-4 font-weight-bold" style="color: #7fad39;">Giỏ hàng của bạn đang trống</h3>
+                    <p class="text-muted mb-4">Hãy tiếp tục mua sắm để chọn những sản phẩm tươi ngon nhất.</p>
+                    <a href="@Url.Action("Index", "Home")" class="btn text-white font-weight-bold px-4 py-2" style="background-color: #7fad39; border-radius: 5px;">Tiếp Tục Mua Sắm</a>
+                </div>
+            }
+            else
+            {
+                <div class="shoping__cart__table">
+                    <table>
+                        <thead>
                             <tr>
-                                <td class="shoping__cart__item">
-                                    <img src="@Url.Content("~/HinhAnh/" + item.sAnhBia)" alt="" style="width: 70px; height: 70px;">
-                                    <h5>@item.sTensp</h5>
-                                </td>
-                                <td class="shoping__cart__price">
-                                    @String.Format("{0:0,0}", item.dDonGia) VNĐ
-                                </td>
-
-                                @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { @iMaSP = item.iMasp }))
-                                {
-                                    <td class="shoping__cart__quantity">
-                                        <div class="quantity">
-                                            <div class="pro-qty">
-                                                @Html.TextBox("txtSoLuong", item.iSoLuong, new {type= "number", @iMaSP = item.iMasp })
-                                                kg
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="shoping__cart__total">
-                                        @String.Format("{0:0,0}", item.ThanhTien) VNĐ
-                                    </td>
-
-                                    <td class="shoping__cart__item__close">
-                                        <button class="btn-light">@Html.ActionLink("Xóa", "XoaGioHang", new { @iMaSP = item.iMasp })</button>
-                                        <input type="submit" value="Cập nhật" class="btn-secondary" />
-                                    </td>
-                                }
-                                <td>
-                                </td>
+                                <th class="shoping__product">Sản Phẩm</th>
+                                <th>Giá Tiền</th>
+                                <th>Số Lượng</th>
+                                <th>Tổng Tiền</th>
+                                <th>Chức Năng</th>
                             </tr>
-                        }
-                    </tbody>
-                    <tr>
-                        
-                        <td colspan="6" style="text-align:right;color:blue">
-                            @using (Html.BeginForm("ThanhToanDonHang", "GioHang", new { @class = "" }))
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
                             {
-                                <input type="submit" value="Đặt hàng" class="btn-danger" />
+                                <tr>
+                                    <td class="shoping__cart__item">
+                                        <img src="@Url.Content("~/HinhAnh/" + item.sAnhBia)" alt="" style="width: 70px; height: 70px;">
+                                        <h5>@item.sTensp</h5>
+                                    </td>
+                                    <td class="shoping__cart__price">
+                                        @String.Format("{0:0,0}", item.dDonGia) VNĐ
+                                    </td>
+
+                                    @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { @iMaSP = item.iMasp }))
+                                    {
+                                        <td class="shoping__cart__quantity">
+                                            <div class="quantity">
+                                                <div class="pro-qty">
+                                                    @Html.TextBox("txtSoLuong", item.iSoLuong, new {type= "number", @iMaSP = item.iMasp, @id = "txtSoLuong_" + item.iMasp })
+                                                    kg
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="shoping__cart__total">
+                                            @String.Format("{0:0,0}", item.ThanhTien) VNĐ
+                                        </td>
+
+                                        <td class="shoping__cart__item__close">
+                                            <button class="btn-light" id="btnDelete_@item.iMasp">@Html.ActionLink("Xóa", "XoaGioHang", new { @iMaSP = item.iMasp })</button>
+                                            <input type="submit" id="btnUpdate_@item.iMasp" value="Cập nhật" class="btn-secondary" />
+                                        </td>
+                                    }
+                                    <td>
+                                    </td>
+                                </tr>
                             }
-                        </td>
-                    </tr>
-                </table>
-                
-            </div>
+                        </tbody>
+                        <tr>
+                            <td colspan="6" style="text-align:right;color:blue">
+                                @using (Html.BeginForm("ThanhToanDonHang", "GioHang", new { @class = "" }))
+                                {
+                                    <input type="submit" id="btnThanhToan" value="Đặt hàng" class="btn-danger" />
+                                }
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            }
         </div>
     </div>
 </section>

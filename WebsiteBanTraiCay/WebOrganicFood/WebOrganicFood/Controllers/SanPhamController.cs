@@ -91,5 +91,23 @@ namespace WebOrganicFood.Controllers
             return View(listSP);
         }
 
+        public JsonResult GetChiTietJson(int masp)
+        {
+            var sp = db.SanPhams.SingleOrDefault(n => n.MaSanPham == masp);
+            if (sp == null)
+            {
+                return Json(null, JsonRequestBehavior.AllowGet);
+            }
+            var data = new
+            {
+                MaSanPham = sp.MaSanPham,
+                TenSanPham = sp.TenSanPham,
+                GiaTien = sp.GiaTien,
+                HinhAnh = Url.Content("~/HinhAnh/" + sp.HinhAnh),
+                MoTa = sp.MoTa,
+                TenLoai = sp.Loai != null ? sp.Loai.TenLoai : ""
+            };
+            return Json(data, JsonRequestBehavior.AllowGet);
+        }
     }
 }

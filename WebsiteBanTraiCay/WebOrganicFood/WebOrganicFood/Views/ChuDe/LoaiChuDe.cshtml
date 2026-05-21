@@ -1,4 +1,4 @@
-﻿
+
 @*@{
     ViewBag.Title = "LoaiChuDe";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -23,7 +23,7 @@
                     <div class="featured__item__pic set-bg" data-setbg="@Url.Content("~/HinhAnh/" + item.HinhAnh)" style="background-image: url(&quot;img/featured/feature-1.jpg&quot;);">
                         <ul class="featured__item__pic__hover">
                             <li><a href="@Url.Action("ThemYeuThich", "YeuThich", new { @masp = item.MaSanPham, @strURL = Request.Url.ToString() })"><i class="fa fa-heart"></i></a></li>
-                            <li><a href="#"><i class="fa fa-retweet"></i></a></li>
+                            <li><a href="javascript:void(0)" class="quick-view-btn" data-id="@item.MaSanPham"><i class="fa fa-retweet"></i></a></li>
                             <li><a href="@Url.Action("ThemGioHang", "GioHang", new { @iMasp = item.MaSanPham, @strURL = Request.Url.ToString() })"><i class="fa fa-shopping-cart"></i></a></li>
                         </ul>
                     </div>

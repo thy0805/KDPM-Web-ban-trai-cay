@@ -60,8 +60,7 @@
                     @{
                         if (u != null)
                         {
-
-                                        <li style="color:white">@u.HoTen</li>
+                            <li style="color:white"><a href="@Url.Action("Profile", "User", new { id = u.MaNguoiDung })" style="color:white; font-weight:bold;">@u.HoTen</a></li>
                             <li>@Html.ActionLink("Đăng Xuất", "Dangxuat", "User")</li>
                         }
                         else
@@ -140,7 +139,7 @@
                                     @{
                                         if (u != null)
                                         {
-                                            <li style="color:white">@u.HoTen</li>
+                                            <li style="color:white"><a href="@Url.Action("Profile", "User", new { id = u.MaNguoiDung })" style="color:white; font-weight:bold;">@u.HoTen</a></li>
                                             <li>@Html.ActionLink("Đăng Xuất", "Dangxuat", "User")</li>
                                         }
                                         else
@@ -265,6 +264,93 @@
     <script src="~/js/jquery.slicknav.js"></script>
     <script src="~/js/main.js"></script>
     <script src="~/js/mixitup.min.js"></script>
-    <script src="~/js/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var failMessage = '@Html.Raw(HttpUtility.JavaScriptStringEncode((ViewBag.Fail ?? TempData["Fail"]) as string))';
+            var successMessage = '@Html.Raw(HttpUtility.JavaScriptStringEncode((ViewBag.Success ?? TempData["Success"]) as string))';
+
+            if (failMessage && failMessage !== '') {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Thất bại',
+                    text: failMessage,
+                    confirmButtonColor: '#7fad39'
+                });
+            }
+
+            if (successMessage && successMessage !== '') {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công',
+                    text: successMessage,
+                    confirmButtonColor: '#7fad39'
+                });
+            }
+        });
+    </script>
+
+    <div class="modal fade" id="quickViewModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content" style="border-radius: 12px; border: none; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <div class="modal-header border-0 text-white" style="background-color: #7fad39; padding: 15px 25px;">
+                    <h5 class="modal-title font-weight-bold" id="quickViewTitle">Chi Tiết Sản Phẩm</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="opacity: 1;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-4" style="background-color: #fcfdfd;">
+                    <div class="row">
+                        <div class="col-md-6 text-center">
+                            <img id="quickViewImage" src="" alt="" class="img-fluid rounded shadow-sm mb-3" style="max-height: 280px; width: 100%; object-fit: cover; border: 1px solid #eee;" />
+                        </div>
+                        <div class="col-md-6 d-flex flex-column justify-content-between">
+                            <div>
+                                <h4 id="quickViewName" class="font-weight-bold text-dark mb-2"></h4>
+                                <span id="quickViewCategory" class="badge text-white px-3 py-2 mb-3" style="font-size: 13px; background-color: #7fad39; border-radius: 3px;"></span>
+                                <h3 id="quickViewPrice" class="text-danger font-weight-bold mb-3"></h3>
+                                <p id="quickViewDescription" class="text-muted" style="line-height: 1.6; max-height: 130px; overflow-y: auto; font-size: 14px; padding-right: 5px;"></p>
+                            </div>
+                            <div class="mt-4">
+                                <a id="quickViewAddToCart" href="" class="btn text-white font-weight-bold w-100 py-3" style="background-color: #7fad39; border-radius: 5px; font-size: 16px; transition: all 0.2s;">
+                                    <i class="fa fa-shopping-cart"></i> Thêm Vào Giỏ Hàng
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $(document).on('click', '.quick-view-btn', function (e) {
+                e.preventDefault();
+                var masp = $(this).data('id');
+                $.ajax({
+                    url: '/SanPham/GetChiTietJson',
+                    type: 'GET',
+                    data: { masp: masp },
+                    success: function (data) {
+                        if (data) {
+                            $('#quickViewImage').attr('src', data.HinhAnh);
+                            $('#quickViewName').text(data.TenSanPham);
+                            if (data.TenLoai) {
+                                $('#quickViewCategory').text(data.TenLoai).show();
+                            } else {
+                                $('#quickViewCategory').hide();
+                            }
+                            $('#quickViewPrice').text(parseFloat(data.GiaTien).toLocaleString('vi-VN') + ' VNĐ');
+                            $('#quickViewDescription').text(data.MoTa || 'Sản phẩm tươi ngon chất lượng cao, được lựa chọn kỹ lưỡng.');
+                            $('#quickViewAddToCart').attr('href', '/GioHang/ThemGioHang?iMasp=' + data.MaSanPham + '&strURL=' + encodeURIComponent(window.location.href));
+                            $('#quickViewModal').modal('show');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>

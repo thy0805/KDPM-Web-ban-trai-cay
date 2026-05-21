@@ -98,10 +98,6 @@ namespace WebOrganicFood.Controllers
         }
         public ActionResult GioHang()
         {
-            if (Session["GioHang"] == null)
-            {
-                return RedirectToAction("Index", "Home");
-            }
             List<GioHang> lstGioHang = LayGioHang();
             return View(lstGioHang);
         }
@@ -154,19 +150,18 @@ namespace WebOrganicFood.Controllers
         [HttpPost]
         public ActionResult DatHang(FormCollection donhangForm)
         {
-            //Kiểm tra đăng nhập
             if (Session["use"] == null || Session["use"].ToString() == "")
             {
                 return RedirectToAction("Dangnhap", "User");
             }
-            //Kiểm tra giỏ hàng
-            if (Session["GioHang"] == null)
+            List<GioHang> gh = LayGioHang();
+            if (gh == null || gh.Count == 0)
             {
                 return RedirectToAction("GioHang", "GioHang");
             }
             Console.WriteLine(donhangForm);
-            string diachinhanhang = donhangForm["Diachinhanhang"].ToString();
-            string thanhtoan = donhangForm["MaTT"].ToString();
+            string diachinhanhang = (donhangForm["DiaChiNhanHang"] ?? donhangForm["Diachinhanhang"] ?? "").ToString();
+            string thanhtoan = (donhangForm["MaTT"] ?? "1").ToString();
             int ptthanhtoan = Int32.Parse(thanhtoan);
 
             //Thêm đơn hàng
@@ -228,6 +223,7 @@ namespace WebOrganicFood.Controllers
                 throw new System.Data.Entity.Validation.DbEntityValidationException(exceptionMessage, ex.EntityValidationErrors);
             }
             gh.Clear();
+            TempData["Success"] = "Đặt hàng thành công! Cảm ơn bạn đã mua sắm.";
             return RedirectToAction("Index", "DonHang");
         }
         public ActionResult ThanhToanDonHang()
@@ -268,27 +264,23 @@ namespace WebOrganicFood.Controllers
 
             ViewBag.MaNguoiDung = new SelectList(db.NguoiDungs, "MaNguoiDung", "HoTen");
 
-            //Kiểm tra đăng đăng nhập
             if (Session["use"] == null || Session["use"].ToString() == "")
             {
                 return RedirectToAction("Dangnhap", "User");
             }
-            //Kiểm tra giỏ hàng
-            if (Session["GioHang"] == null)
+            List<GioHang> gh = LayGioHang();
+            if (gh == null || gh.Count == 0)
             {
-                RedirectToAction("Index", "Home");
+                return RedirectToAction("GioHang", "GioHang");
             }
-            //Thêm đơn hàng
             DonHang ddh = new DonHang();
             NguoiDung kh = (NguoiDung)Session["use"];
-            List<GioHang> gh = LayGioHang();
             decimal tongtien = 0;
             foreach (var item in gh)
             {
                 decimal thanhtien = item.iSoLuong * (decimal)item.dDonGia;
                 tongtien += thanhtien;
             }
-
             ddh.NguoiDung = kh;
             ddh.NgayDat = DateTime.Now;
             ChiTietDonHang ctDH = new ChiTietDonHang();

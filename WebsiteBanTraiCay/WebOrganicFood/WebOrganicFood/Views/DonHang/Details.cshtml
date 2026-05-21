@@ -1,52 +1,112 @@
-﻿
-@{
-    ViewBag.Title = "Details";
-    Layout = "~/Views/Shared/_Layout.cshtml";
-
-}
 @model IEnumerable<WebOrganicFood.Models.ChiTietDonHang>
+
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var firstDetail = Model.FirstOrDefault();
+}
+
 <link rel="stylesheet" href="~/css/bootstrap.min.css" type="text/css">
 <link rel="stylesheet" href="~/css/font-awesome.min.css" type="text/css">
-<link rel="stylesheet" href="~/css/elegant-icons.css" type="text/css">
-<link rel="stylesheet" href="~/css/nice-select.css" type="text/css">
-<link rel="stylesheet" href="~/css/jquery-ui.min.css" type="text/css">
-<link rel="stylesheet" href="~/css/owl.carousel.min.css" type="text/css">
-<link rel="stylesheet" href="~/css/slicknav.min.css" type="text/css">
 <link rel="stylesheet" href="~/css/style.css" type="text/css">
 
-<h2>Chi Tiết Đơn Hàng</h2>
-
-<table class="table">
-    <tr>
-        <th>
-            Sản phẩm
-        </th>
-        <th>
-            Số lượng
-        </th>
-        <th>
-            Đơn giá / 1 sản phẩm
-        </th>
-        <th>
-            Thành tiền
-        </th>
-    </tr>
-
-    @foreach (var item in Model)
-    {
-
-        <tr>
-            <td> @Html.DisplayFor(modelItem => item.SanPham.TenSanPham)</td>
-            <td> @Html.DisplayFor(modelItem => item.SoLuong)</td>
-            <td>
-                @String.Format("{0:0,0}", item.DonGia) VNĐ
-            </td>
-            <td>
-                @String.Format("{0:0,0}", item.ThanhTien) VNĐ
-            </td>
-
-        </tr>
+<style>
+    @media print {
+        header, footer, .humberger__menu__wrapper, .header, .footer, .d-print-none, .breadcrumb, .btn {
+            display: none !important;
+        }
+        body {
+            background: white !important;
+            margin: 0;
+            padding: 0;
+        }
+        .invoice-card {
+            border: none !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
     }
+</style>
 
-</table>
+<div class="container my-5">
+    <div class="card invoice-card shadow-sm border-0 p-4" style="border-radius: 10px; background-color: #fff;">
+        <div class="row mb-4">
+            <div class="col-sm-6">
+                <h3 class="font-weight-bold" style="color: #7fad39;">ORGANIC FOOD</h3>
+                <p class="text-muted mb-0">Cửa hàng trái cây & thực phẩm sạch</p>
+                <p class="text-muted small">Hotline: 0937 187 003</p>
+            </div>
+            <div class="col-sm-6 text-sm-right d-print-none">
+                <button onclick="window.print();" class="btn text-white font-weight-bold px-4 py-2" style="background-color: #7fad39; border-radius: 5px;">
+                    <i class="fa fa-print"></i> In Hóa Đơn
+                </button>
+            </div>
+        </div>
 
+        <hr />
+
+        @if (firstDetail != null)
+        {
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h6 class="font-weight-bold text-muted mb-2">Thông Tin Khách Hàng</h6>
+                    <p class="mb-1"><strong>Họ tên:</strong> @firstDetail.DonHang.NguoiDung.HoTen</p>
+                    <p class="mb-1"><strong>Số điện thoại:</strong> @firstDetail.DonHang.NguoiDung.SoDienThoai</p>
+                    <p class="mb-1"><strong>Địa chỉ nhận:</strong> @firstDetail.DonHang.DiaChiNhanHang</p>
+                </div>
+                <div class="col-md-6 text-md-right">
+                    <h6 class="font-weight-bold text-muted mb-2">Thông Tin Đơn Hàng</h6>
+                    <p class="mb-1"><strong>Mã đơn hàng:</strong> #@firstDetail.DonHang.MaDonHang</p>
+                    <p class="mb-1"><strong>Ngày đặt:</strong> @firstDetail.DonHang.NgayDat.Value.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p class="mb-1">
+                        <strong>Hình thức thanh toán:</strong> 
+                        @(firstDetail.DonHang.ThanhToan == 1 ? "Thanh toán tiền mặt" : "Thanh toán chuyển khoản")
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="text-white" style="background-color: #7fad39;">
+                        <tr>
+                            <th>Sản Phẩm</th>
+                            <th class="text-center">Số Lượng</th>
+                            <th class="text-right">Đơn Giá</th>
+                            <th class="text-right">Thành Tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.SanPham.TenSanPham</td>
+                                <td class="text-center">@item.SoLuong kg</td>
+                                <td class="text-right">@String.Format("{0:0,0}", item.DonGia) VNĐ</td>
+                                <td class="text-right font-weight-bold">@String.Format("{0:0,0}", item.ThanhTien) VNĐ</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-right font-weight-bold">Tổng Cộng:</td>
+                            <td class="text-right text-danger font-weight-bold" style="font-size: 18px;">
+                                @String.Format("{0:0,0}", firstDetail.DonHang.TongTien) VNĐ
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="font-italic text-muted small">Cảm ơn quý khách đã mua sắm tại Organic Food!</p>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <p class="text-muted">Không tìm thấy chi tiết đơn hàng.</p>
+            </div>
+        }
+    </div>
+</div>

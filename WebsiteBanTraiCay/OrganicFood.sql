@@ -1,4 +1,4 @@
-﻿Create database Organic
+Create database Organic
 GO
 
 Use Organic
@@ -121,6 +121,10 @@ select TenLoai, TenSanPham, GiaTien, SanPham.HinhAnh from Loai, SanPham where Sa
 set dateformat dmy
 insert into NguoiDung(IDQuyen, HoTen, NgaySinh, SoDienThoai, GioiTinh, DiaChi, Email, MatKhau)
 values(2, N'Đinh Thị C', '10/01/2002', N'0123654987', N'Nữ', N'Hồ Chí Minh', N'CDinhThi@gmail.com', N'0123456')
+
+set dateformat dmy
+insert into NguoiDung(IDQuyen, HoTen, NgaySinh, SoDienThoai, GioiTinh, DiaChi, Email, MatKhau)
+values(2, N'Nguyễn Đức Thành Phát', '01/01/2002', N'0000000000', N'Nam', N'Hồ Chí Minh', N'ndthanhphat.study@gmail.com', N'123456phat')
 
 insert into SanPham (TenSanPham, HinhAnh, GiaTien, MoTa,SoLuong, IDLoai)
 Values ( N'Chôm Chôm', N'25.jpg', 20000, N'Táo đỏ là một loại quả có nguồn gốc từ họ Rosaceae, với màu sắc thường là hồng, đỏ hoặc hồng đậm. Quả táo đỏ có hương vị ngọt ngào và thường được sử dụng tươi hoặc trong các món ăn và thức uống.Chức năng của táo đỏ là cung cấp dinh dưỡng và vitamin cho cơ thể, đặc biệt là vitamin C và chất xơ. Nó giúp tăng cường hệ miễn dịch, duy trì sức khỏe tim mạch và hỗ trợ quá trình tiêu hóa. Táo đỏ cũng chứa chất chống oxy hóa, có thể giúp giảm nguy cơ mắc một số bệnh mãn tính.',6000,  2)

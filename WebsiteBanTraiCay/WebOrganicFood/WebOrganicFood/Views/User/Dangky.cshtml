@@ -1,19 +1,10 @@
-﻿@model WebOrganicFood.Models.NguoiDung
+@model WebOrganicFood.Models.NguoiDung
 @{
     ViewBag.Title = "Dangky";
     Layout = null;
     var useReg = Session["useReg"] as WebOrganicFood.Models.NguoiDung;
 }
 <link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
-
-<h3>@ViewBag.RegOk</h3>
-
-@{
-    if (ViewBag.isReg == true)
-    {
-        <button class="btn-primary"> <a style="color:white" href="/User/Dangnhap"> Đăng nhập</a> </button>
-    }
-}
 @using (Html.BeginForm("Dangky", "User", FormMethod.Post))
 {
     @Html.AntiForgeryToken()
@@ -55,7 +46,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="mb-2 text-muted" for="address">Địa Chỉ</label>
-                                    @Html.EditorFor(model => model.DiaChi, new { htmlAttributes = new { @class = "form-control ", @id = "date" } })
+                                    @Html.EditorFor(model => model.DiaChi, new { htmlAttributes = new { @class = "form-control ", @id = "diachi" } })
                                     @Html.ValidationMessageFor(model => model.DiaChi, "", new { @class = "text-danger" })
                                     <div class="invalid-feedback">
                                         Password is required
@@ -93,7 +84,7 @@
                                         <span></span>
                                         <span></span>
                                         <span></span>
-                                        <input type="submit" value="Đăng Ký" class="btn btn-default" />
+                                        <input type="submit" id="btnRegister" value="Đăng Ký" class="btn btn-default" />
                                     </a>
 
                                 </div>
@@ -106,3 +97,30 @@
         </div>
     </section>
 }
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var failMessage = '@Html.Raw(HttpUtility.JavaScriptStringEncode((ViewBag.Fail ?? TempData["Fail"]) as string))';
+        var successMessage = '@Html.Raw(HttpUtility.JavaScriptStringEncode((ViewBag.Success ?? TempData["Success"]) as string))';
+
+        if (failMessage && failMessage !== '') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Thất bại',
+                text: failMessage,
+                confirmButtonColor: '#7fad39'
+            });
+        }
+
+        if (successMessage && successMessage !== '') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công',
+                text: successMessage,
+                confirmButtonColor: '#7fad39'
+            });
+        }
+    });
+</script>

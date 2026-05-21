@@ -32,6 +32,7 @@ namespace WebOrganicFood.Controllers
                     }
                     db.NguoiDungs.Add(kh);
                     db.SaveChanges();
+                    TempData["Success"] = "Đăng ký tài khoản thành công! Vui lòng đăng nhập.";
                     return RedirectToAction("Dangnhap");
                 }
                 return View("Dangky");
@@ -57,11 +58,13 @@ namespace WebOrganicFood.Controllers
                 if (userMail == "Admin@gmail.com")
                 {
                     Session["use"] = islogin;
+                    TempData["Success"] = "Chào mừng Admin quay trở lại!";
                     return RedirectToAction("Index", "Homes", new { area = "Admin" });
                 }
                 else
                 {
                     Session["use"] = islogin;
+                    TempData["Success"] = "Đăng nhập thành công! Chào mừng " + islogin.HoTen + ".";
                     return RedirectToAction("Index", "Home");
                 }
             }
@@ -74,6 +77,7 @@ namespace WebOrganicFood.Controllers
         public ActionResult DangXuat()
         {
             Session["use"] = null;
+            TempData["Success"] = "Đăng xuất thành công!";
             return RedirectToAction("Index", "Home");
 
         }

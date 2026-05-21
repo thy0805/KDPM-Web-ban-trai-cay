@@ -1,10 +1,9 @@
-﻿@model WebOrganicFood.Models.Login
+@model WebOrganicFood.Models.Login
 @{
     ViewBag.Title = "Dangnhap";
     Layout = null;
 }
 <link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
-<h3>@ViewBag.Fail</h3>
 @using (Html.BeginForm("Dangnhap", "User", FormMethod.Post))
 {
     @Html.AntiForgeryToken()
@@ -44,7 +43,7 @@
                                         <span></span>
                                         <span></span>
                                         <span></span>
-                                        <input type="submit" value="Đăng Nhập" class="btn btn-default" />
+                                        <input type="submit" id="btnLogin" value="Đăng Nhập" class="btn btn-default" />
                                     </a>
                                     
                                 </div>
@@ -66,6 +65,31 @@
 
 }
 
-@ViewBag.Fail
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var failMessage = '@Html.Raw(HttpUtility.JavaScriptStringEncode((ViewBag.Fail ?? TempData["Fail"]) as string))';
+        var successMessage = '@Html.Raw(HttpUtility.JavaScriptStringEncode((ViewBag.Success ?? TempData["Success"]) as string))';
+
+        if (failMessage && failMessage !== '') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Thất bại',
+                text: failMessage,
+                confirmButtonColor: '#7fad39'
+            });
+        }
+
+        if (successMessage && successMessage !== '') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công',
+                text: successMessage,
+                confirmButtonColor: '#7fad39'
+            });
+        }
+    });
+</script>
 
 
