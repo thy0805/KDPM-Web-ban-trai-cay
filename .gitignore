@@ -1,0 +1,33 @@
+# User files
+WebsiteBanTraiCay.rar
+
+# Visual Studio & VS Code
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Re]leasePublic/
+x64/
+x88/
+build/
+bin/
+obj/
+
+# NuGet Packages
+packages/
+# Except build targets if any
+!packages/build/
+
+# SQL Server database files (if any local MDFs)
+*.mdf
+*.ldf
+
+# OS generated files
+.DS_Store
+Thumbs.db

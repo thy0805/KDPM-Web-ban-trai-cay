@@ -1,0 +1,61 @@
+﻿@using WebOrganicFood.Models;
+@model List<SanPham>
+@{
+    ViewBag.Title = "Sản Phẩm Yêu Thích";
+}
+<link rel="stylesheet" href="~/css/bootstrap.min.css" type="text/css">
+<link rel="stylesheet" href="~/css/font-awesome.min.css" type="text/css">
+<link rel="stylesheet" href="~/css/elegant-icons.css" type="text/css">
+<link rel="stylesheet" href="~/css/nice-select.css" type="text/css">
+<link rel="stylesheet" href="~/css/jquery-ui.min.css" type="text/css">
+<link rel="stylesheet" href="~/css/owl.carousel.min.css" type="text/css">
+<link rel="stylesheet" href="~/css/slicknav.min.css" type="text/css">
+<link rel="stylesheet" href="~/css/style.css" type="text/css">
+<section class="shoping-cart spad">
+    <div class="container">
+        <div class="col-lg-12">
+            <h3 style="margin-bottom: 20px; font-weight: bold; text-align: center; color: #7fad39;">Sản Phẩm Yêu Thích</h3>
+            <div class="shoping__cart__table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="shoping__product">Sản Phẩm</th>
+                            <th>Giá Tiền</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model == null || Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="3" style="text-align: center; padding: 30px;">
+                                    <h5>Danh sách yêu thích của bạn đang trống.</h5>
+                                    <a href="@Url.Action("SanPhamPartialFull", "SanPham")" class="primary-btn" style="margin-top: 15px; display: inline-block;">Tiếp tục mua sắm</a>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="shoping__cart__item">
+                                        <img src="@Url.Content("~/HinhAnh/" + item.HinhAnh)" alt="" style="width: 70px; height: 70px;">
+                                        <h5>@item.TenSanPham</h5>
+                                    </td>
+                                    <td class="shoping__cart__price">
+                                        @String.Format("{0:0,0}", item.GiaTien) VNĐ
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("ThemGioHang", "GioHang", new { @iMasp = item.MaSanPham, @strURL = Request.Url.ToString() })" class="btn btn-success" style="background-color: #7fad39; border-color: #7fad39; margin-right: 5px;">Thêm vào giỏ</a>
+                                        <a href="@Url.Action("XoaYeuThich", "YeuThich", new { @masp = item.MaSanPham })" class="btn btn-danger">Xóa</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
